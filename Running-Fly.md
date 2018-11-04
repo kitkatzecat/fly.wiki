@@ -99,3 +99,13 @@ Now that all the boring installation stuff is out of the way, you can use Fly! U
 ### Using Fly on a Virtual/Physical Machine
 
 If you want to use Fly as the main interface of a virtual or physical machine, there are a few more steps to make sure the system boots directly to Fly. Another wiki page will be coming soon with more details on how to do this!
+
+### Optional: Elevated Privileges for Apache
+
+This isn't usually necessary, so if you're not running Fly as the main interface on a physical or virtual machine, you can probably ignore this section. If you are running Fly as the main interface, certain computer actions, such as interacting with devices (changing volume, etc.) and managing the computer (shutting down, restarting) require `sudo` access. To make sure these functions work properly, you'll need to add the Apache user to the `sudo`ers file.
+
+To add the Apache user to the `sudo`ers file, you first need to be signed in as the root user or a user that already has `sudo` permissions. The Apache server is usually run under the user "www-data" in Debian and Ubuntu, so the command to add that user to `sudo`ers would look like this:
+
+>`sudo adduser www-data sudo`
+
+If you're not sure which user the Apache user is running as in your installation, run the command `ps aux | egrep '(apache|httpd)'` and check which user (listed in the far right column) is running the majority of Apache-related processes.
