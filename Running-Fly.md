@@ -1,4 +1,3 @@
-# Running Fly
 If for some reason you want to try to run Fly, here's a guide I made while doing a test install recently.
 
 ## Initial Steps
