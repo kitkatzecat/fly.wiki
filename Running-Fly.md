@@ -2,7 +2,7 @@ If for some reason you want to try to run Fly, here's a guide I made while doing
 
 ## Initial Steps
 
-First, you're going to need an installation of your favorite Linux distribution. Personally, have used Debian and Ubuntu, but I'm sure others will work. To run on Windows, the [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10) is the best way to achieve this.
+First, you're going to need an installation of your favorite Linux distribution. Personally, I have used Debian and Ubuntu, but I'm sure others will work. To run on Windows, the [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10) is the best way to achieve this.
 
 If you want to run it as the main interface on a physical device or virtual machine, I would recommend installing the LXDE desktop environment during or after your chosen distribution's setup. (If you're using WSL or just wanting to run Fly beside your regular Linux installation, don't worry - you don't need to do this!) More about this further down.
 
