@@ -8,7 +8,9 @@ If you want to run it as the main interface on a physical device or virtual mach
 
 ## Laying the Foundation
 
-Once you have your Linux distribution (Debian, Ubuntu, WSL, etc.) installed, the foundations for Fly start to get set. To run, Fly needs Apache HTTP server and PHP installed. First, use these commands to install the Apache server:
+Once you have your Linux distribution (Debian, Ubuntu, WSL, etc.) installed, the foundations for Fly start to get set. To run, Fly needs Apache HTTP server and PHP installed. For the purposes of this tutorial, I'll be using commands that I have personally used in Ubuntu and Debian. If you're using another distribution, your commands might differ.
+
+First, use these commands to install the Apache server:
 
 >`sudo apt-get install apache2`
 
