@@ -1,4 +1,5 @@
 # Welcome to the Fly wiki!
-There isn't much here right now, but more is coming soon...
 
 See the [Running Fly](https://github.com/kitkatzecat/fly/wiki/Running-Fly) page for info on how to run Fly.
+
+For reference information about Fly Variables (%FLY...%), see the [Fly Variables Reference](https://github.com/kitkatzecat/fly/wiki/Fly-Variables-Reference) page.
