@@ -1,6 +1,6 @@
 The Fly Variables (accessed directly in PHP with `$_FLY[...]` or in strings with `%FLY...%`) are a powerful tool in many aspects of Fly development. This guide serves as a reference for all of the variables available and what they are.
 
-*If you need a quick reference of the available variables, jump to [All Percent-Variables](#all-percent-variables).*
+*For a quick reference of the available variables and links directly to each one that has a detailed description, jump to [All Percent-Variables](#all-percent-variables).*
 
 Unless otherwise specified, all variables that contain paths to directories have a trailing `/` on the end.
 
@@ -138,7 +138,7 @@ The path to the file that is currently in scope. This is usually the file that y
 
 #### Notes
 
-One exception is if the code is being run from the Run dialog. Since the Run dialog executes its commands anonymously from the top of the client system, this variable will contain the URL to the command processor file.
+One exception is if the code is being run from the Run dialog. Since the Run dialog executes its commands anonymously from the top of the client system, this variable will contain the path to the command processor file.
 >`/var/www/html/system/components/cmd.php`
 
 When using this variable in any properties of an Application Manifest (`icon`,`index`,etc.) it will be in the scope of the ApplicationManifest.xml file itself, maintaining expected behavior.
@@ -148,41 +148,41 @@ When using this variable in any properties of an Application Manifest (`icon`,`i
 ***
 
 # All Percent-Variables
-This is a quick reference of all Fly Variables that are available, in percent-variable (string) format.
+This is a quick reference of all Fly Variables that are available, in percent-variable (string) format. Linked variables will jump to the more detailed description above, if available.
 
 Variables not available in all situations are noted.
 
 >This list is accurate as of Fly Cerulean version 3.1 build 429.725
 
-`%FLY.PATH%`
+[`%FLY.PATH%`](#path)
 
-`%FLY.PROTOCOL%`
+[`%FLY.PROTOCOL%`](#protocol)
 
-`%FLY.HOSTNAME%`
+[`%FLY.HOSTNAME%`](#hostname)
 
-`%FLY.URL%`
+[`%FLY.URL%`](#url)
 
-`%FLY.PLATFORM%`
+[`%FLY.PLATFORM%`](#platform)
 
-`%FLY.VERSION%`
+[`%FLY.VERSION%`](#version)
 
-`%FLY.VERSION_MAJOR%`
+[`%FLY.VERSION_MAJOR%`](#version_major)
 
-`%FLY.VERSION_BUILD%`
+[`%FLY.VERSION_BUILD%`](#version_build)
 
-`%FLY.VERSION_DATE%`
+[`%FLY.VERSION_DATE%`](#version_date)
 
-`%FLY.VERSION_IMAGE.URL%`
+[`%FLY.VERSION_IMAGE.URL%`](#path-1)
 
-`%FLY.VERSION_IMAGE.PATH%`
+[`%FLY.VERSION_IMAGE.PATH%`](#url-1)
 
-`%FLY.VERSION_NAME%`
+[`%FLY.VERSION_NAME%`](#version_name)
 
-`%FLY.VERSION_STRING%`
+[`%FLY.VERSION_STRING%`](#version_string)
 
-`%FLY.CURRENT_URL%`
+[`%FLY.CURRENT_URL%`](#current_url)
 
-`%FLY.CURRENT_PATH%`
+[`%FLY.CURRENT_PATH%`](#current_path)
 
 `%FLY.WORKING_URL%`
 
@@ -252,52 +252,52 @@ Variables not available in all situations are noted.
 
 `%FLY.IS_APP%`
 
-`%FLY.APP.PATH%` (may not be available in all situations)
+`%FLY.APP.PATH%` (Only available when running within an application)
 
-`%FLY.APP.URL%` (may not be available in all situations)
+`%FLY.APP.URL%` (Only available when running within an application)
 
-`%FLY.APP.ID%` (may not be available in all situations)
+`%FLY.APP.ID%` (Only available when running within an application)
 
-`%FLY.APP.NAME%` (may not be available in all situations)
+`%FLY.APP.NAME%` (Only available when running within an application)
 
-`%FLY.APP.PUBLISHER%` (may not be available in all situations)
+`%FLY.APP.PUBLISHER%` (Only available when running within an application)
 
-`%FLY.APP.VERSION%` (may not be available in all situations)
+`%FLY.APP.VERSION%` (Only available when running within an application)
 
-`%FLY.APP.INDEX%` (may not be available in all situations)
+`%FLY.APP.INDEX%` (Only available when running within an application)
 
-`%FLY.APP.INDEX_URL%` (may not be available in all situations)
+`%FLY.APP.INDEX_URL%` (Only available when running within an application)
 
-`%FLY.APP.INDEX_PATH%` (may not be available in all situations)
+`%FLY.APP.INDEX_PATH%` (Only available when running within an application)
 
-`%FLY.APP.ICON%` (may not be available in all situations)
+`%FLY.APP.ICON%` (Only available when running within an application)
 
-`%FLY.APP.ICON_URL%` (may not be available in all situations)
+`%FLY.APP.ICON_URL%` (Only available when running within an application)
 
-`%FLY.APP.ICON_PATH%` (may not be available in all situations)
+`%FLY.APP.ICON_PATH%` (Only available when running within an application)
 
-`%FLY.APP.DATA%` (may not be available in all situations)
+`%FLY.APP.DATA%` (Only available when running within an application)
 
-`%FLY.APP.DATA_PATH%` (may not be available in all situations)
+`%FLY.APP.DATA_PATH%` (Only available when running within an application)
 
-`%FLY.APP.DATA_URL%` (may not be available in all situations)
+`%FLY.APP.DATA_URL%` (Only available when running within an application)
 
 `%FLY.IS_USER%`
 
-`%FLY.USER.ID%` (may not be available in all situations)
+`%FLY.USER.ID%` (Only available when a user is logged in)
 
-`%FLY.USER.NAME%` (may not be available in all situations)
+`%FLY.USER.NAME%` (Only available when a user is logged in)
 
-`%FLY.USER.PATH%` (may not be available in all situations)
+`%FLY.USER.PATH%` (Only available when a user is logged in)
 
-`%FLY.USER.DATA%` (may not be available in all situations)
+`%FLY.USER.DATA%` (Only available when a user is logged in)
 
-`%FLY.USER.DATA_PATH%` (may not be available in all situations)
+`%FLY.USER.DATA_PATH%` (Only available when a user is logged in)
 
-`%FLY.USER.DATA_URL%` (may not be available in all situations)
+`%FLY.USER.DATA_URL%` (Only available when a user is logged in)
 
-`%FLY.USER.IMAGE%` (may not be available in all situations)
+`%FLY.USER.IMAGE%` (Only available when a user is logged in)
 
-`%FLY.USER.URL%` (may not be available in all situations)
+`%FLY.USER.URL%` (Only available when a user is logged in)
 
-`%FLY.USER.XML%` (may not be available in all situations)
+`%FLY.USER.XML%` (Only available when a user is logged in)
