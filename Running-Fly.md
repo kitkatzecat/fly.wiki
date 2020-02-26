@@ -20,9 +20,9 @@ Once Apache is installed, install PHP and the PHP extension for Apache using the
 
 Now that both Apache and PHP are installed, we're getting really close to being able to actually download Fly! Before we can do that, though, there are a couple configuration changes you'll need to make to PHP for Fly to run.
 
-Locate the `php.ini` file on your computer and open it in Nano (or your favorite text editor). It's normally stored in `/etc/php/7.0/apache2`, so your command will probably look something like this:
+Locate the `php.ini` file on your computer and open it in Nano (or your favorite text editor). It's normally stored in `/etc/php/7.2/apache2` (or whatever version of PHP is installed), so your command will probably look something like this:
 
->`sudo nano /etc/php/7.0/apache2/php.ini`
+>`sudo nano /etc/php/7.2/apache2/php.ini`
 
 Once you have it open, you'll want to find the "UNIX" subsection under the "Paths and Directories" section (it's normally somewhere around line 698). That line and the lines surrounding it will probably look something like this:
 
