@@ -272,7 +272,7 @@ The properties of the color picker to be opened. May contain these properties:
 * `title` - string, title to be displayed in the dialog's title bar
   * Will display beside application name, so "Information" from the application "Fly Help" will display as "Fly Help - Information"
   * Defaults to "Pick Color"
-* `value` - array `[r,g,b]` (red, green, blue), the RGB value for the color the picker has when opened (user editable)
+* `value` - array `[r,g,b]` (red, green, blue), the RGB color value the color picker has selected when opened (user editable)
   * Defaults to `[255,0,0]` (red)
 * `callback` - function, the function that is called when the user closes the dialog
   * When closed, the value of the user's color choice will be passed as two arguments:
