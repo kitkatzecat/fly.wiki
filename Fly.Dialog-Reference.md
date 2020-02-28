@@ -11,6 +11,7 @@ Fly.Dialog adds the object `dialog` to the standard JavaScript `Fly` object (`Fl
 * [`message`](#message-method)
 * [`confirm`](#confirm-method)
 * [`input`](#input-method)
+* [`color`](#color-method)
 
 ***
 
@@ -257,3 +258,28 @@ buttons: [
 ***
 
 For dialogs more versatile than `message`, `confirm`, or `input`, see the [`custom`](#custom-method) method.
+
+***
+
+## `color` (method)
+
+A dialog type that asks the user for a color, returning the chosen color in RGB and HSL format. `color` uses a different style dialog than the other dialogs, so it is less customizable.
+
+This method takes the following arguments:
+
+### `properties` (object)
+The properties of the color picker to be opened. May contain these properties:
+* `title` - string, title to be displayed in the dialog's title bar
+  * Will display beside application name, so "Information" from the application "Fly Help" will display as "Fly Help - Information"
+  * Defaults to "Pick Color"
+* `value` - array `[r,g,b]` (red, green, blue), the RGB value for the color the picker has when opened (user editable)
+  * Defaults to `[255,0,0]` (red)
+* `callback` - function, the function that is called when the user closes the dialog
+  * When closed, the value of the user's color choice will be passed as two arguments:
+    * argument 1: array(3) `[r,g,b]` (red, green, blue),
+    * argument 2: array(3) `[h,s,l]` (hue, saturation, lightness),
+  * or, if the user cancels, `false` will be passed
+  * Defaults to `function() {}`
+
+### Appearance
+Color picker dialogs are always modal, have two buttons (confirm and cancel), and play no sound.
