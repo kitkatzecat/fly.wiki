@@ -2,6 +2,10 @@ This page serves as a reference for use of the `Fly.Dialog.php` file, which adds
 
 This file adds only JavaScript methods for runtime use.
 
+This file has the following Fly include dependencies:
+* FLY.CORE
+* FLY.WINDOW
+
 ***
 
 Fly.Dialog adds the object `dialog` to the standard JavaScript `Fly` object (`Fly.dialog`). This object has the following methods and properties:
