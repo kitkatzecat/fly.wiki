@@ -67,6 +67,8 @@ Options for the dialog to be opened. May contain these properties:
 * `path` - string/path to folder, starting directory when dialog is opened
   * %-variables, keywords, etc. are supported
   * Defaults to `%FLY.USER.PATH%`
+* `name` - string, the default name for the file to be shown in the dialog's text box
+  * Defaults to "Untitled"
 * `extensions` - array, file extensions for file to be saved
   * User can choose between any of the given extensions
   * No extension (represented as "Any (\*.\*)") is always an available option
