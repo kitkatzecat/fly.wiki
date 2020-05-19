@@ -30,7 +30,11 @@ Options for the dialog to be opened. May contain these properties:
 * `path` - path to folder, starting directory when dialog is opened
   * %-variables, keywords, etc. are supported
   * Defaults to `%FLY.USER.PATH%`
-* _On the way - filtering file input by extension/mime type_
+* `types` - array, types of files to show in the dialog when the user is selecting
+   * Accepts file type extensions (`txt`,`png`,etc.) as well as MIME types (`image/`,`text/`)
+     * MIME types use fuzzy matching, so incomplete types such as `image/` will match any image type
+   * The "Any (\*.\*)" options is always available, allowing the user to bypass type filtering, so applications should still check if the file returned is a supported type
+   * Defaults to "All Supported Types (...)" (matches any of the provided extensions or MIME types) if types are provided, or "Any (\*.\*)" if none are provided
 
 All properties are optional for the options argument, but the arguments must be ordered in this way when the function is called.
 
