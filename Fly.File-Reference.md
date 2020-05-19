@@ -19,6 +19,8 @@ Fly.File adds the object `file` to the standard JavaScript `Fly` object (`Fly.fi
 ## `get` (method)
 Prompts the user to select a file via a dialog box and returns the selected file's fileprocess object, or `false` if canceled.
 
+[[/images/Fly.File.get_454.png]]
+
 This method takes the following arguments:
 
 ### (function) (`callback`)
@@ -53,6 +55,8 @@ Fly.file.get(function(result) {
 
 ## `set` (method)
 Prompts the user to select a folder, name, and (optionally) type for a file via a dialog box and returns the selected file's properties as an object, or `false` if canceled.
+
+[[/images/Fly.File.set_454.png]]
 
 This method takes the following arguments:
 
