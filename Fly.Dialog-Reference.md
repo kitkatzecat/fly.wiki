@@ -48,6 +48,8 @@ buttons: [
 ## `custom` (method)
 The custom dialog creator. This method takes an object and opens a dialog based on the object's specifications.
 
+[[images/Fly.Dialog.custom_454.png]]
+
 This method takes the following arguments:
 
 ### `attributes` (object)
@@ -97,6 +99,8 @@ Fly.dialog.custom({
 ## `message` (method)
 A dialog template that creates a simple modal message dialog. This method takes an object (simpler than `custom`'s) and creates a dialog.
 
+[[images/Fly.Dialog.message_454.png]]
+
 This method takes the following arguments:
 
 ### `properties` (object)
@@ -145,6 +149,8 @@ buttons: [
 
 ## `confirm` (method)
 A dialog template that creates a simple modal confirmation dialog. This method takes an object (simpler than `custom`'s) and creates a dialog.
+
+[[images/Fly.Dialog.confirm_454.png]]
 
 This method takes the following arguments:
 
@@ -203,6 +209,8 @@ buttons: [
 
 ## `input` (method)
 A dialog template that creates a simple modal text input dialog. This method takes an object (simpler than `custom`'s) and creates a dialog.
+
+[[images/Fly.Dialog.input_454.png]]
 
 This method takes the following arguments:
 
@@ -268,6 +276,8 @@ For dialogs more versatile than `message`, `confirm`, or `input`, see the [`cust
 ## `color` (method)
 
 A dialog type that asks the user for a color, returning the chosen color in RGB and HSL format. `color` uses a different style dialog than the other dialogs, so it is less customizable.
+
+[[images/Fly.Dialog.color_454.png]]
 
 This method takes the following arguments:
 
