@@ -94,3 +94,63 @@ Fly.file.set(function(result) {
 	}
 }, {path:'./',extensions:['txt','png','mp3']});
 ```
+
+***
+
+## `string` (object)
+Contains functions useful when manipulating file-related strings.
+
+This object contains the following methods:
+
+### `name` (method)
+Takes a string of a path to a file and returns the file's name without its path.
+```javascript
+Fly.file.string.name('./users/someone/Media/file.png');
+```
+```
+file.png
+```
+
+### `path` (method)
+Takes a string of a path to a file and returns the file's path without its name.
+```javascript
+Fly.file.string.path('./users/someone/Media/file.png');
+```
+```
+./users/someone/Media/
+```
+
+### `bname` (method)
+Takes a string of a path to a file or a file name and returns the file's name without its extension. (Similar to the `bname` property of a fileprocess object)
+```javascript
+Fly.file.string.bname('./users/someone/Media/file.png');
+Fly.file.string.bname('file.png');
+```
+```
+file
+file
+```
+
+### `extension` (method)
+Takes a string of a path to a file or a file name and returns the file's extension.
+```javascript
+Fly.file.string.extension('./users/someone/Media/file.png');
+Fly.file.string.extension('file.png');
+```
+```
+png
+png
+```
+
+### `trimslashes` (method)
+Takes a string of a path to a file and returns the same string with all instances of repeating slashes reduced to one. (Similar to the `trimslashes` method provided by Fly.Core in PHP)
+
+**Warning: When using this function, be careful that you aren't removing the double slashes in URL protocols!**
+
+```javascript
+Fly.file.string.trimslashes('.//users////someone/Media//file.png');
+```
+```
+./users/someone/Media/file.png
+```
+
