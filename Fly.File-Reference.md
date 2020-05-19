@@ -90,5 +90,5 @@ Fly.file.set(function(result) {
 	} else {
 		// Failed
 	}
-}, {path:'./'});
+}, {path:'./',extensions:['txt','png','mp3'});
 ```
