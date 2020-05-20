@@ -13,6 +13,7 @@ Fly.File adds the object `file` to the standard JavaScript `Fly` object (`Fly.fi
 
 * [`get`](#get-method)
 * [`set`](#set-method)
+* [`string`](#string-object) (collection of methods)
 
 ***
 
