@@ -288,6 +288,8 @@ The properties of the color picker to be opened. May contain these properties:
   * Defaults to "Pick Color"
 * `value` - array `[r,g,b]` (red, green, blue), the RGB color value the color picker has selected when opened (user editable)
   * Defaults to `[255,0,0]` (red)
+* `custom` - true/false, whether or not to have custom color selection visible when dialog opens
+  * Defaults to `false`
 * `callback` - function, the function that is called when the user closes the dialog
   * When closed, the value of the user's color choice will be passed as two arguments:
     * argument 1: array(3) `[r,g,b]` (red, green, blue),
