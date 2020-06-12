@@ -15,6 +15,7 @@ Fly.File adds the object `file` to the standard JavaScript `Fly` object (`Fly.fi
 * [`set`](#set-method)
 * [`string`](#string-object) (collection of methods)
 * [`write`](#write-method)
+* [`read`](#read-method)
 
 ***
 
@@ -229,6 +230,68 @@ Fly.file.write({
 			// Success - the file has been written with the specified contents
 		} else {
 			// Failure - the file has not been written, error message is in the "message" variable
+		}
+	}
+});
+```
+
+***
+
+## `read` (method)
+Reads data from the specified file in the back-end system and returns it.
+
+This method takes the following arguments:
+
+### 1. `options` (object)
+The specifications for the file write. May contain these properties:
+* `method` - string, the method that the content is encoded in
+  * Can be any of the following: _(On the way - more encoding types)_
+    * `text` - content is returned as plain text
+      * Recommended for text-only formats
+    * `base64` - content is returned as base64, will need to be decoded before working with
+      * Recommended for binary formats
+      * When encoding as base64, data type strings (such as `data:image/png;base64,`) are not returned with the contents
+  * Defaults to `text`
+* `file` - string, the file to read from
+  * Supports %-variables and relative paths
+* `progress` - function, called periodically as the data is transferred
+  * Receives the following arguments (listed in order):
+    1. `percent` - number, the percent progress of the data transfer
+    2. `loaded` - number, the amount of data transferred so far (in bytes)
+    3. `total` - number, the total amount of data to be transferred (in bytes)
+  * Defaults to `function() {}`
+* `ready` - function, called when the file read has completed _(call does not mean read was successful)_
+  * Receives the following arguments (listed in order):
+    1. `result` - contents of file, type depends on `method`
+       * If successful, for each method:
+          * `text` - string, text contents of file
+          * `base64` - string, base64-encoded contents of file
+       * `false` if read fails
+    2. `message` - string, a description of the status if read failed (not passed if read succeeded)
+  * Defaults to `function() {}`
+
+All properties for the options object are optional since it is cascaded over the default options:
+
+```javascript
+{
+	method: 'text',
+	file: false,
+	progress: function() {},
+	ready: function() {}
+}
+```
+
+### Example call:
+> Read the contents of the file `./Hello world.txt` as text.
+```javascript
+Fly.file.read({
+	method: 'text',
+	file: './Hello world.txt',
+	ready: function(result,message) {
+		if (!!result) {
+			// Success - file contents are now in result variable
+		} else {
+			// Failure - file could not be read, details are in message variable
 		}
 	}
 });
