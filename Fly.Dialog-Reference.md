@@ -15,6 +15,7 @@ Fly.Dialog adds the object `dialog` to the standard JavaScript `Fly` object (`Fl
 * [`message`](#message-method)
 * [`confirm`](#confirm-method)
 * [`input`](#input-method)
+* [`select`](#select-method)
 * [`color`](#color-method)
 
 ***
@@ -255,11 +256,15 @@ The properties of the message dialog to be opened. A simplified version of `Fly.
   * When closed, the value of the input will be passed as the first argument to this function
 * `placeholder` - string, the value to be shown in the input when blank (disappears when user edits)
 * `value` - string, the value for the input to have when opened (user editable)
+* `validate` - string/regexp, the regular expression to validate the input against
+* `validateMessage` - string, the message to be displayed below the input box along with an audio/visual cue if the input is invalid
+  * Defaults to "Invalid input"
+  * Only used if the `validate` property is set
 
 ### What's assumed:
 * `modal` is true
 * `sound` is "question" (which is used for general getting information from the user)
-* `input` is an object specifying the `type` as text and `placeholder` and `value` to the values specified in `properties`
+* `input` is an object specifying the `type` as text and `placeholder`, `value`, `validate`, and `validateMessage` to the values specified in `properties`
 * `buttons` has two buttons: one showing the check symbol to close the dialog and submit the input, and one showing the X symbol to close the dialog without submitting the input
 
 ### `attributes` passed to `custom`:
@@ -293,7 +298,75 @@ buttons: [
 ```
 ***
 
-For dialogs more versatile than `message`, `confirm`, or `input`, see the [`custom`](#custom-method) method.
+## `select` (method)
+A dialog template that creates a simple modal option select dialog. This method takes an object (simpler than `custom`'s) and creates a dialog.
+
+[[images/Fly.Dialog.select_466.png]]
+
+This method takes the following arguments:
+
+### `properties` (object)
+The properties of the message dialog to be opened. A simplified version of `Fly.dialog.custom`'s `attributes` object that assumes some values for ease of programming. May contain these properties:
+* `title` - string, title to be displayed in the dialog's title bar
+  * Will display beside application name, so "Information" from the application "Fly Help" will display as "Fly Help - Information"
+  * Defaults to "Input"
+* `message` - string, the heading to be displayed in the message box
+  * Defaults to "Input"
+* `content` - string/HTML content, the content text to be displayed in the message box
+  * Defaults to "Input some text."
+* `icon` - URL to icon/string, the icon to be displayed next to the heading in the dialog
+  * Defaults to `%FLY.RESOURCE.URL.ICONS%question.svg`
+* `callback` - function, the function that is called when the user submits the input
+  * Will not be called if user cancels input with X button (to make a more insistent dialog, see the `custom` method)
+  * Defaults to `function() {}`
+  * When closed, the value of the input will be passed as the first argument to this function
+* `options` - array, options to be displayed
+  * Attributes for each option:
+    * `text` - string, the text to be displayed to the user for the option
+    * `value` - string, the value to be returned if this option is selected
+    * `selected` - true/false, whether or not this option is the default option
+      * If no options have this property true, the first option will be selected
+      * If multiple options have this property true, the last one with the true value will be selected
+    * `disabled` - true/false, whether or not this option is disabled
+
+### What's assumed:
+* `modal` is true
+* `sound` is "question" (which is used for general getting information from the user)
+* `input` is an object specifying the `type` as select and `options` to the values specified in `properties`
+* `buttons` has two buttons: one showing the check symbol to close the dialog and submit the choice, and one showing the X symbol to close the dialog without submitting the input
+
+### `attributes` passed to `custom`:
+
+```javascript
+modal: true,
+title: properties.title,
+message: properties.message,
+content: properties.content,
+sound: "question",
+input: {
+	type: "select",
+	options: properties.options
+},
+icon: properties.icon,
+buttons: [
+	{
+		align: "right",
+		image: "%FLY.RESOURCE.URL.ICONS%mark-check.svg",
+		default: true,
+		onclick: function(i) {
+			properties.callback(i);
+		}
+	},
+	{
+		align: "right",
+		image: "%FLY.RESOURCE.URL.ICONS%mark-x.svg"
+	}
+]
+```
+
+***
+
+For dialogs more versatile than the presets of `message`, `confirm`, `input`, or `select`, see the [`custom`](#custom-method) method.
 
 ***
 
