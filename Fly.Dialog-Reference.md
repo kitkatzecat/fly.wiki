@@ -62,12 +62,22 @@ Attributes of the dialog to be opened. May contain these properties:
   * If left blank, will not leave a space in the dialog
   * May contain HTML content, but is not recommended (use at your own risk!)
 * `sound` - system sound string/false, the sound to play when the dialog is opened or not if false or not present
+  * System sound options include:
+    * `error` - used when information is being given to the user (not necessarily an error)
+    * `question` - used when information is expected from the user
+    * `alert` - used to get the user's attention (not usually used for dialog boxes, mostly when flashing windows)
+    * `password` - used when the user's password is expected
 * `input` - object/false, the properties of the input to be taken from the user or not if false
   * If false, will not leave a space in the dialog
   * If not false, is an object with the following properties (all optional):
     * `type` - input type string, the type of input to get from the user (accepts `text` (default), `date`, `time`, `password`, or `number`)
     * `value` - string, the value for the input to have when opened (user editable) (must work with `type` to be displayed)
     * `placeholder` - string, the value to be shown in the input when blank (disappears when user edits) (not compatible with some `type`s)
+    * `validate` - string/regexp, the regular expression to validate the input against
+      * Input will only be validated if the button being clicked has the `validate` property set to true (including `default` buttons)
+    * `validateMessage` - string, the message to be displayed below the input box along with an audio/visual cue if the input is invalid
+      * Defaults to "Invalid input"
+      * Only used if the `validate` property is set
 * `icon` - URL to icon/string, the icon to be displayed next to the heading in the dialog
   * If blank or not present, will not leave a space in the dialog
 * `buttons` - array, buttons to be displayed at the bottom of the dialog window
@@ -82,6 +92,8 @@ Attributes of the dialog to be opened. May contain these properties:
       * If more than one button is specified as `default`, the last one specified as `default` in the `button` array will be the default
     * `align` - string "right" or "left", the side of the window to align the button to
       * This property is not currently used, and all buttons align to the right
+    * `validate` - true/false, whether or not to validate the input before closing the dialog when this button is clicked
+      * Only used if the `input` property and the `validate` property of the `input` are set
 
 All properties are optional for `attributes` (but that would make a pretty generic dialog!) since it is cascaded into the `base` dialog object. Attributes specified in `attributes` will overwrite the defaults in `base` when cascading (for the current dialog).
 
