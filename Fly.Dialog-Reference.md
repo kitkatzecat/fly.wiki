@@ -70,14 +70,26 @@ Attributes of the dialog to be opened. May contain these properties:
 * `input` - object/false, the properties of the input to be taken from the user or not if false
   * If false, will not leave a space in the dialog
   * If not false, is an object with the following properties (all optional):
-    * `type` - input type string, the type of input to get from the user (accepts `text` (default), `date`, `time`, `password`, or `number`)
+    * `type` - input type string, the type of input to get from the user (accepts `text` (default), `date`, `time`, `password`, `number`, or `select`)
     * `value` - string, the value for the input to have when opened (user editable) (must work with `type` to be displayed)
+      * Not used for `select` type
     * `placeholder` - string, the value to be shown in the input when blank (disappears when user edits) (not compatible with some `type`s)
+      * Not used for `select` type
     * `validate` - string/regexp, the regular expression to validate the input against
       * Input will only be validated if the button being clicked has the `validate` property set to true (including `default` buttons)
+      * Not used for `select` type
     * `validateMessage` - string, the message to be displayed below the input box along with an audio/visual cue if the input is invalid
       * Defaults to "Invalid input"
       * Only used if the `validate` property is set
+    * `options` - array, options to be displayed if input type is `select`
+      * Attributes for each option:
+        * `text` - string, the text to be displayed to the user for the option
+        * `value` - string, the value to be returned if this option is selected
+        * `selected` - true/false, whether or not this option is the default option
+          * If no options have this property true, the first option will be selected
+          * If multiple options have this property true, the last one with the true value will be selected
+        * `disabled` - true/false, whether or not this option is disabled
+      * Only used for `select` type
 * `icon` - URL to icon/string, the icon to be displayed next to the heading in the dialog
   * If blank or not present, will not leave a space in the dialog
 * `buttons` - array, buttons to be displayed at the bottom of the dialog window
