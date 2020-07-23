@@ -309,11 +309,11 @@ This method takes the following arguments:
 The properties of the message dialog to be opened. A simplified version of `Fly.dialog.custom`'s `attributes` object that assumes some values for ease of programming. May contain these properties:
 * `title` - string, title to be displayed in the dialog's title bar
   * Will display beside application name, so "Information" from the application "Fly Help" will display as "Fly Help - Information"
-  * Defaults to "Input"
+  * Defaults to "Select"
 * `message` - string, the heading to be displayed in the message box
-  * Defaults to "Input"
+  * Defaults to "Select"
 * `content` - string/HTML content, the content text to be displayed in the message box
-  * Defaults to "Input some text."
+  * Defaults to "Select an option."
 * `icon` - URL to icon/string, the icon to be displayed next to the heading in the dialog
   * Defaults to `%FLY.RESOURCE.URL.ICONS%question.svg`
 * `callback` - function, the function that is called when the user submits the input
