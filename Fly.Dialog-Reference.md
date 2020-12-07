@@ -31,6 +31,7 @@ message: "Information",
 content: "Something happened",
 sound: "error",
 input: false,
+checkbox: false,
 icon: "%FLY.RESOURCE.URL.ICONS%info.svg",
 buttons: [
 	{
@@ -91,6 +92,11 @@ Attributes of the dialog to be opened. May contain these properties:
           * If multiple options have this property true, the last one with the true value will be selected
         * `disabled` - true/false, whether or not this option is disabled
       * Only used for `select` type
+* `checkbox` - object/false, the properties of a checkbox to be displayed at the bottom of the dialog or not if false
+  * If false, nothing is changed in dialog
+  * If not false, a checkbox with a string of text next to it is displayed below the dialog content either beside or above the buttons (depending on space) and is and object with the following properties (all optional):
+    * `text` - string, the text to be displayed next to the checkbox
+    * `checked` - true/false, whether or not the checkbox is checked when the dialog is opened
 * `icon` - URL to icon/string, the icon to be displayed next to the heading in the dialog
   * If blank or not present, will not leave a space in the dialog
 * `buttons` - array, buttons to be displayed at the bottom of the dialog window
@@ -101,6 +107,8 @@ Attributes of the dialog to be opened. May contain these properties:
       * Fly design is based on an icon-centric design for buttons, meaning that buttons' actions are represented as icons whenever possible; therefore, most buttons in dialogs will use only images
     * `onclick` - function, the function to be executed when the button is clicked
       * If an `input` is specified, the value of the input is passed as the first argument to this function
+      * If a `checkbox` is specified, the value (true/false) of the checkbox is passed as the second argument to this function
+      * _If one of these is specified and the other is not, unused `input` will pass as an empty string and unused `checkbox` will always pass as false_
     * `default` - true/false, if this button is the one to be activated if the user uses an alternative method of closing the dialog (such as pressing the Enter key)
       * If more than one button is specified as `default`, the last one specified as `default` in the `button` array will be the default
     * `align` - string "right" or "left", the side of the window to align the button to
@@ -309,11 +317,11 @@ This method takes the following arguments:
 The properties of the message dialog to be opened. A simplified version of `Fly.dialog.custom`'s `attributes` object that assumes some values for ease of programming. May contain these properties:
 * `title` - string, title to be displayed in the dialog's title bar
   * Will display beside application name, so "Information" from the application "Fly Help" will display as "Fly Help - Information"
-  * Defaults to "Input"
+  * Defaults to "Select"
 * `message` - string, the heading to be displayed in the message box
-  * Defaults to "Input"
+  * Defaults to "Select"
 * `content` - string/HTML content, the content text to be displayed in the message box
-  * Defaults to "Input some text."
+  * Defaults to "Select an option."
 * `icon` - URL to icon/string, the icon to be displayed next to the heading in the dialog
   * Defaults to `%FLY.RESOURCE.URL.ICONS%question.svg`
 * `callback` - function, the function that is called when the user submits the input
