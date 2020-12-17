@@ -442,12 +442,14 @@ buttons: [
 		align: "right",
 		image: "%FLY.RESOURCE.URL.ICONS%mark-check.svg",
 		default: true,
+		validate: true,
 		onclick: function(i) {
 			properties.callback(i);
 		}
 	},
 	{
 		align: "right",
+		validate: false,
 		image: "%FLY.RESOURCE.URL.ICONS%mark-x.svg"
 	}
 ]
