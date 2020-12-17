@@ -54,7 +54,7 @@ The final place that the user interacts with the dialog box. May be just one but
 |OK|[[images/icons/mark-o.png]]|`mark-o.svg`|
 |Cancel|[[images/icons/mark-x.png]]|`mark-x.svg`|
 |Save|[[images/icons/save.png]]|`save.svg`|
-|Delete|[[images/icons/trash.png]]|`trash.svg`|
+|Delete/Discard|[[images/icons/trash.png]]|`trash.svg`|
 
 ***
 
