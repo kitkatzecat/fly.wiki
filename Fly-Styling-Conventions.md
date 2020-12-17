@@ -47,8 +47,8 @@ The final place that the user interacts with the dialog box. May be just one but
 * Custom icons may be used for buttons, but for general functions (such as yes, no, cancel, etc.), using the standard Fly icons is strongly recommended.
 * The following is a table of button icons that are recommended to be used for buttons that do the specified action:
 
-|Action|Icon|URL|
-|------|----|---|
+|Action|Icon|Filename|
+|------|----|--------|
 |Yes|[[images/icons/mark-check.png]]|`mark-check.svg`|
 |No|[[images/icons/mark-x.png]]|`mark-x.svg`|
 |OK|[[images/icons/mark-o.png]]|`mark-o.svg`|
