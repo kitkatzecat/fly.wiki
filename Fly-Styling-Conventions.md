@@ -45,13 +45,16 @@ The final place that the user interacts with the dialog box. May be just one but
 * The button should never contain any text, only an icon, unless it is not possible to convey what the button does with an icon, or if the text being shown on the button is user-generated.
 * If the button does use text, it should use title case and be limited to one or two words.
 * Custom icons may be used for buttons, but for general functions (such as yes, no, cancel, etc.), using the standard Fly icons is strongly recommended.
-* The following is a list of button icons that are recommended to be used for buttons that do the specified action:
-  * Yes - [[images/icons/mark-check.png]] `mark-check.svg`
-  * No - [[images/icons/mark-x.png]] `mark-x.svg`
-  * OK - [[images/icons/mark-o.png]] `mark-o.svg`
-  * Cancel - [[images/icons/mark-x.png]] `mark-x.svg`
-  * Save - [[images/icons/save.png]] `save.svg`
-  * Delete - [[images/icons/trash.png]] `trash.svg`
+* The following is a table of button icons that are recommended to be used for buttons that do the specified action:
+
+|Action|Icon|URL|
+|------|----|---|
+|Yes|[[images/icons/mark-check.png]]|`mark-check.svg`|
+|No|[[images/icons/mark-x.png]]|`mark-x.svg`|
+|OK|[[images/icons/mark-o.png]]|`mark-o.svg`|
+|Cancel|[[images/icons/mark-x.png]]|`mark-x.svg`|
+|Save|[[images/icons/save.png]]|`save.svg`|
+|Delete|[[images/icons/trash.png]]|`trash.svg`|
 
 ***
 
