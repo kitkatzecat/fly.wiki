@@ -2,6 +2,8 @@ This page serves as a reference for use of the `Fly.Dialog.php` file, which adds
 
 This file adds only JavaScript methods for runtime use.
 
+**IMPORTANT NOTE: When using this include, make sure that the FLY.WINDOW (`Fly.Window.php` or `Fly.Window.Background.php`) include is loaded first!**
+
 This file has the following Fly include dependencies:
 * FLY.CORE
 * FLY.WINDOW
