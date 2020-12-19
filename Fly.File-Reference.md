@@ -86,6 +86,8 @@ Options for the dialog to be opened. May contain these properties:
   * No extension (represented as "Any (\*.\*)") is always an available option
   * Defaults to the first in the array, or none if none are given
   * If the user gives a valid file name with the chosen extension at the end, the extension will not be appended (so that it does not appear twice)
+* `confirmOverwrite` - true/false, whether or not to confirm with the user before submitting a filename that already exists
+  * Defaults to false
 
 All properties are optional for the options argument, but the arguments must be ordered in this way when the function is called.
 
@@ -94,7 +96,6 @@ When the user is selecting the file name, the following characters are disallowe
 \ / ' " ? + = & | * : < > , % `
 ```
 
-_On the way - This function will not currently ask a user if they want to overwrite a file if it exists, but that functionality is on the way._
 
 ### Example call:
 > Opens a dialog asking the user to select a location, name, and type for a file to be saved. The dialog will open in the directory `./` and will allow the user to select from the file extension types `txt`, `png`, or `mp3` (in addition to the "Any (\*.\*)" type, which is always available and lets the user choose any extension).

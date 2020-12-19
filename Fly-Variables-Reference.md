@@ -1,4 +1,4 @@
-The Fly Variables (accessed directly in PHP with `$_FLY[...]` or in strings with `%FLY...%`) are a powerful tool in many aspects of Fly development. This guide serves as a reference for all of the variables available and what they are.
+The Fly Variables (accessed directly in PHP with `$_FLY[...]`, in strings with `%FLY...%`, or in JavaScript with `Fly.core[...]`) are a powerful tool in many aspects of Fly development. This guide serves as a reference for all of the variables available and what they are.
 
 *For a quick reference of the available variables and links directly to each one that has a detailed description, jump to [All Percent-Variables](#all-percent-variables).*
 

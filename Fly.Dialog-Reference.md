@@ -18,6 +18,7 @@ Fly.Dialog adds the object `dialog` to the standard JavaScript `Fly` object (`Fl
 * [`confirm`](#confirm-method)
 * [`input`](#input-method)
 * [`select`](#select-method)
+* [`list`](#list-method)
 * [`color`](#color-method)
 
 ***
@@ -74,7 +75,7 @@ Attributes of the dialog to be opened. May contain these properties:
 * `input` - object/false, the properties of the input to be taken from the user or not if false
   * If false, will not leave a space in the dialog
   * If not false, is an object with the following properties (all optional):
-    * `type` - input type string, the type of input to get from the user (accepts `text` (default), `date`, `time`, `password`, `number`, or `select`)
+    * `type` - input type string, the type of input to get from the user (accepts `text` (default), `date`, `time`, `password`, `number`, `select`, or `list`)
     * `value` - string, the value for the input to have when opened (user editable) (must work with `type` to be displayed)
       * Not used for `select` type
     * `placeholder` - string, the value to be shown in the input when blank (disappears when user edits) (not compatible with some `type`s)
@@ -85,15 +86,20 @@ Attributes of the dialog to be opened. May contain these properties:
     * `validateMessage` - string, the message to be displayed below the input box along with an audio/visual cue if the input is invalid
       * Defaults to "Invalid input"
       * Only used if the `validate` property is set
-    * `options` - array, options to be displayed if input type is `select`
+    * `options` - array, options to be displayed if input type is `select` or `list`
       * Attributes for each option:
-        * `text` - string, the text to be displayed to the user for the option
+        * `text` - string (/HTML content **only for `list`**), the text to be displayed to the user for the option
         * `value` - string, the value to be returned if this option is selected
+        * `icon` **(only for `list`)** - URL to icon/string, the icon to be displayed next to the option's text
         * `selected` - true/false, whether or not this option is the default option
           * If no options have this property true, the first option will be selected
           * If multiple options have this property true, the last one with the true value will be selected
         * `disabled` - true/false, whether or not this option is disabled
-      * Only used for `select` type
+        * `header` **(only for `list`)** - true/false, must be set to false for option to be a selectable option
+      * Only used for `select` or `list` type
+      * Attributes for headers: **(only for `list`)**
+        * `header` - true/false, this must be set to true for the option to be a header
+        * `text` - string/HTML content, the content to be displayed to the user for the header
 * `checkbox` - object/false, the properties of a checkbox to be displayed at the bottom of the dialog or not if false
   * If false, nothing is changed in dialog
   * If not false, a checkbox with a string of text next to it is displayed below the dialog content either beside or above the buttons (depending on space) and is and object with the following properties (all optional):
@@ -375,8 +381,83 @@ buttons: [
 ```
 
 ***
+## `list` (method)
+A dialog template that creates a rich modal option list selection dialog. The list dialog is similar to select, but with a richer view. This method takes an object (simpler than `custom`'s) and creates a dialog.
 
-For dialogs more versatile than the presets of `message`, `confirm`, `input`, or `select`, see the [`custom`](#custom-method) method.
+[[images/Fly.Dialog.list_482.png]]
+
+This method takes the following arguments:
+
+### `properties` (object)
+The properties of the message dialog to be opened. A simplified version of `Fly.dialog.custom`'s `attributes` object that assumes some values for ease of programming. May contain these properties:
+* `title` - string, title to be displayed in the dialog's title bar
+  * Will display beside application name, so "Information" from the application "Fly Help" will display as "Fly Help - Information"
+  * Defaults to "List"
+* `message` - string, the heading to be displayed in the message box
+  * Defaults to "Select"
+* `content` - string/HTML content, the content text to be displayed in the message box
+  * Defaults to "Select an option."
+* `icon` - URL to icon/string, the icon to be displayed next to the heading in the dialog
+  * Defaults to `%FLY.RESOURCE.URL.ICONS%question.svg`
+* `callback` - function, the function that is called when the user submits the input
+  * Will not be called if user cancels input with X button (to make a more insistent dialog, see the `custom` method)
+  * Defaults to `function() {}`
+  * When closed, the value of the input will be passed as the first argument to this function
+* `options` - array, options to be displayed
+  * For a list dialog, there are two types of options that can be in this list: options and headers. Options are an option that is selectable by the user to allow the prompt to continue, and a header is used to group options together.
+  * Attributes for options:
+    * `text` - string/HTML content, the content to be displayed to the user for the option
+    * `value` - string, the value to be returned if this option is selected
+    * `icon` - URL to icon/string, the icon to be displayed next to the option's text
+    * `selected` - true/false, whether or not this option is the default option
+      * If no options have this property true, the first option will be selected
+      * If multiple options have this property true, the last one with the true value will be selected
+    * `disabled` - true/false, whether or not this option is disabled
+    * `header` - true/false, this must be set to false for the option to be a selectable option
+  * Attributes for headers:
+    * `header` - true/false, this must be set to true for the option to be a header
+    * `text` - string/HTML content, the content to be displayed to the user for the header
+
+### What's assumed:
+* `modal` is true
+* `sound` is "question" (which is used for general getting information from the user)
+* `input` is an object specifying the `type` as list and `options` to the values specified in `properties`
+* `buttons` has two buttons: one showing the check symbol to close the dialog and submit the choice, and one showing the X symbol to close the dialog without submitting the input
+
+### `attributes` passed to `custom`:
+
+```javascript
+modal: true,
+title: properties.title,
+message: properties.message,
+content: properties.content,
+sound: "question",
+input: {
+	type: "list",
+	options: properties.options
+},
+icon: properties.icon,
+buttons: [
+	{
+		align: "right",
+		image: "%FLY.RESOURCE.URL.ICONS%mark-check.svg",
+		default: true,
+		validate: true,
+		onclick: function(i) {
+			properties.callback(i);
+		}
+	},
+	{
+		align: "right",
+		validate: false,
+		image: "%FLY.RESOURCE.URL.ICONS%mark-x.svg"
+	}
+]
+```
+
+***
+
+For dialogs more versatile than the presets of `message`, `confirm`, `input`, `select`, or `list`, see the [`custom`](#custom-method) method.
 
 ***
 
