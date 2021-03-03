@@ -38,7 +38,22 @@ The main message or question that the dialog box is delivering to the user. Idea
 
 ### Content
 The main content of the dialog box. Typically text that further explains or informs the user about what the message is saying, but can also include content such as images or other HTML content if it is relevant to the dialog.
-* The content should use case and other text conventions, including punctuation, as normal.
+* The content should use sentence case, including punctuation, as normal.
+* Be concise! Unnecessary words fill the screen and waste the user's time.
+* Generally, the first sentence of the content should get the point of the dialog across.
+  * For example, the first sentence of the content of a confirmation dialog to delete a file might read `Are you sure you want to delete the file "abc.xyz"?`
+    * This is concise. In most cases, we should stop here before we overwhelm the user with information.
+* If a dialog's content is more than one sentence, and the sentences after the first sentence provide more context, the subsequent sentences should be separated by a line break and a blank line.
+  * Although this information, being separated from the main information/question of the dialog, is less likely to overwhelm the user, it should also be at most 1-2 sentences.
+  * Using the same example:
+```
+Are you sure you want to delete the file "abc.xyz"?
+
+This will permanently delete the file, making it unrecoverable.
+```
+
+* Additionally, in most cases, no text styling (**bold**, _italics_, underline, ALL CAPS, etc.) should be used in the content.
+  * This rule may be broken when a dialog box is of extreme importance or other similar purposes.
 
 ### Buttons
 The final place that the user interacts with the dialog box. May be just one button to acknowledge (such as a message box) or as many as three (for a "save changes before exiting" box).
