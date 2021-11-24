@@ -77,14 +77,17 @@ Attributes of the dialog to be opened. May contain these properties:
   * Otherwise, this property can be an object (for a single input) or an array of objects (for multiple inputs)
     * If an array of multiple inputs is specified, inputs will be displayed in the order they appear in the array
   * Object (standalone or as part of an array) contains the following properties (all optional):
-    * `type` - input type string, the type of input to get from the user (accepts `text` (default), `date`, `time`, `password`, `number`, `select`, or `list`)
-    * `value` - string, the value for the input to have when opened (user editable) (must work with `type` to be displayed)
-      * Not used for `select` type
+    * `type` - input type string, the type of input to get from the user (accepts `text` (default), `date`, `time`, `password`, `number`, `select`, `checkbox`, or `list`)
+    * `value` - string/bool, the value for the input to have when opened (user editable) (must work with `type` to be displayed)
+      * Not used for `select` or `list` types
+      * For `checkbox` type, determines if box is checked
     * `placeholder` - string, the value to be shown in the input when blank (disappears when user edits) (not compatible with some `type`s)
-      * Not used for `select` type
+      * Not used for `select` or `list` types
+      * For `checkbox` type, displays as text next to checkbox
+    * `heading` - string, a heading to be displayed above the input
     * `validate` - string/regexp, the regular expression to validate the input against
       * Input will only be validated if the button being clicked has the `validate` property set to true (including `default` buttons)
-      * Not used for `select` type
+      * Not used for `select`, `checkbox`, or `list` types
     * `validateMessage` - string, the message to be displayed below the input box along with an audio/visual cue if the input is invalid
       * Defaults to "Invalid input"
       * Only used if the `validate` property is set
