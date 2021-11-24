@@ -72,9 +72,11 @@ Attributes of the dialog to be opened. May contain these properties:
     * `question` - used when information is expected from the user
     * `alert` - used to get the user's attention (not usually used for dialog boxes, mostly when flashing windows)
     * `password` - used when the user's password is expected
-* `input` - object/false, the properties of the input to be taken from the user or not if false
+* `input` - object/array/false, the properties of the input to be taken from the user or not if false
   * If false, will not leave a space in the dialog
-  * If not false, is an object with the following properties (all optional):
+  * Otherwise, this property can be an object (for a single input) or an array of objects (for multiple inputs)
+    * If an array of multiple inputs is specified, inputs will be displayed in the order they appear in the array
+  * Object (standalone or as part of an array) contains the following properties (all optional):
     * `type` - input type string, the type of input to get from the user (accepts `text` (default), `date`, `time`, `password`, `number`, `select`, or `list`)
     * `value` - string, the value for the input to have when opened (user editable) (must work with `type` to be displayed)
       * Not used for `select` type
@@ -115,6 +117,7 @@ Attributes of the dialog to be opened. May contain these properties:
       * Fly design is based on an icon-centric design for buttons, meaning that buttons' actions are represented as icons whenever possible; therefore, most buttons in dialogs will use only images
     * `onclick` - function, the function to be executed when the button is clicked
       * If an `input` is specified, the value of the input is passed as the first argument to this function
+        * If multiple inputs are specified, this argument will be an array of all input values in the order the inputs were originally specified
       * If a `checkbox` is specified, the value (true/false) of the checkbox is passed as the second argument to this function
       * _If one of these is specified and the other is not, unused `input` will pass as an empty string and unused `checkbox` will always pass as false_
     * `default` - true/false, if this button is the one to be activated if the user uses an alternative method of closing the dialog (such as pressing the Enter key)
