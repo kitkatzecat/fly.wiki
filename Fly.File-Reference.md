@@ -13,6 +13,7 @@ Fly.File adds the object `file` to the standard JavaScript `Fly` object (`Fly.fi
 
 * [`get`](#get-method)
 * [`set`](#set-method)
+* [`dir`](#dir-method)
 * [`string`](#string-object) (collection of methods)
 * [`write`](#write-method)
 * [`read`](#read-method)
@@ -109,6 +110,38 @@ Fly.file.set(function(result) {
 }, {path:'./',extensions:['txt','png','mp3']});
 ```
 
+***
+
+## `dir` (method)
+Prompts the user to select a folder via a dialog box and returns the selected folder's fileprocess object, or `false` if canceled.
+
+[[/images/Fly.File.dir_493.png]]
+
+This method takes the following arguments:
+
+### 1. `callback` (function)
+The function that is called when the folder selection dialog is closed. If the user selects a folder, the folder (as a fileprocess object) will be passed as the first argument. Otherwise, the first argument will be `false`.
+ * Defaults to `function() {}`
+
+### 2. `options` (object)
+Options for the dialog to be opened. May contain these properties:
+* `path` - path to folder, starting directory when dialog is opened
+  * %-variables, keywords, etc. are supported
+  * Defaults to `%FLY.USER.PATH%`
+
+All properties are optional for the options argument, but the arguments must be ordered in this way when the function is called.
+
+### Example call:
+> Opens a dialog asking the user to choose a folder, starting in the `./` directory.
+```javascript
+Fly.file.dir(function(result) {
+	if (result) {
+		// You now have a folder!
+	} else {
+		// Failed
+	}
+}, {path:'./'});
+```
 ***
 
 ## `string` (object)
